@@ -1,5 +1,5 @@
 {
-    "TeamFoundationCollectionUri": "https://dev.azure.com/svhg",
+    "TeamFoundationCollectionUri": "",
     "TeamProject": "SOL.NET",
     "buildId": "169909",
     "releaseDefinitionId": "",
