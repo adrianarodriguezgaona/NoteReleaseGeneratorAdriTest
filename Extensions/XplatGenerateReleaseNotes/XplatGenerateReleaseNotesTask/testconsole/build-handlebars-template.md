@@ -2,25 +2,36 @@
 **Build Number**: {{buildDetails.id}}
 **Build Trigger PR Number**: {{lookup buildDetails.triggerInfo 'pr.number'}} 
 
-# Associated Pull Requests ({{pullRequests.length}})
-{{#forEach pullRequests}}
-{{#if isFirst}}### Associated Pull Requests (only shown if  PR) {{/if}}
-*  **PR {{this.id}}**  {{this.title}}
-{{/forEach}}
 
-# Global list of WI ({{workItems.length}})
+# DEBUG
+Aantal workItems = {{workItems.length}}
+
 {{#forEach workItems}}
-{{#if isFirst}}## Associated Work Items (only shown if  WI) {{/if}}
-*  **{{this.id}}**  {{lookup this.fields 'System.Title'}}
-  - **WIT** {{lookup this.fields 'System.WorkItemType'}} 
-  - **Tags** {{lookup this.fields 'System.Tags'}}
-  - **Assigned** {{#with (lookup this.fields 'System.AssignedTo')}} {{displayName}} {{/with}}
+* {{this.id}} — {{lookup this.fields "System.WorkItemType"}} — {{lookup this.fields "System.Title"}}
 {{/forEach}}
 
-# Global list of CS ({{commits.length}})
-{{#forEach commits}}
-{{#if isFirst}}### Associated commits  (only shown if CS) {{/if}}
-* ** ID{{this.id}}** 
-  -  **Message:** {{this.message}}
-  -  **Commited by:** {{this.author.displayName}} 
+
+## Nieuwe functionaliteiten
+
+# User Stories test 2
+{{#forEach workItems}}
+  {{#if (eq (lookup this.fields "System.WorkItemType") "User Story")}}
+    {{#if isFirst}}## Associated Work Items (User Stories){{/if}}
+
+* **{{this.id}}**  {{lookup this.fields "System.Title"}}
+  - **WIT** {{lookup this.fields "System.WorkItemType"}}
+  - **Tags** {{lookup this.fields "System.Tags"}}
+  - **Summary** {{lookup this.fields "Custom.SummaryForReleaseNotes"}}
+  {{/if}}
+{{/forEach}}
+
+# Bugs test 2
+{{#forEach workItems}}
+  {{#if (eq (lookup this.fields "System.WorkItemType") "Bug")}}
+    {{#if isFirst}}## Associated Work Items (Bugs){{/if}}
+
+* **{{this.id}}**  {{lookup this.fields "System.Title"}}
+  - **WIT** {{lookup this.fields "System.WorkItemType"}}
+  - **Tags** {{lookup this.fields "System.Tags"}}
+  {{/if}}
 {{/forEach}}
